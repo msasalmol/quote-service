@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: quote-service
+  datasource:
+    url: jdbc:postgresql://localhost:5433/quote_db
+    username: quote_user
+    password: ${QUOTE_DB_PASSWORD}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+
+server:
+  port: 8082
