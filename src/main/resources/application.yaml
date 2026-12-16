@@ -5,6 +5,13 @@ spring:
     url: jdbc:postgresql://localhost:5433/quote_db
     username: quote_user
     password: ${QUOTE_DB_PASSWORD}
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: quote-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
 
   jpa:
     open-in-view: false
@@ -14,6 +21,10 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+
+party:
+  kafka:
+    topic: party-events
 
 management:
   endpoints:

@@ -73,7 +73,6 @@ public class CustomerSnapshot {
         return false;
     }
 
-
     public UUID getPartyId() {
         return partyId;
     }
