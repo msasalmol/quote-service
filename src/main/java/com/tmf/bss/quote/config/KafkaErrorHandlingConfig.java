@@ -13,7 +13,7 @@ import tools.jackson.core.JacksonException;
 
 @Configuration
 public class KafkaErrorHandlingConfig {
-    public static final Logger logger = LoggerFactory.getLogger(KafkaErrorHandlingConfig.class);
+    private static final Logger logger = LoggerFactory.getLogger(KafkaErrorHandlingConfig.class);
 
     @Bean
     public DefaultErrorHandler kafkaErrorHandler(KafkaTemplate<String, String> kafkaTemplate) {
